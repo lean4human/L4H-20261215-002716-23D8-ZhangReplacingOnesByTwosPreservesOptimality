@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "n = 1 属于题域。n = 0 时正性前提为假。n 无上界。",
+      "clause": "positive-input",
+      "conclusion": "同一 n 下所有合格表示都落入原命题的要求。用十一的任一合格反例即可否决全称等式。",
+      "definitions": "每个正整数对应唯一一个满足 0 < n 的自然数。Expr 是有限非空表达式树。",
+      "dependencies": "使用自然数的正序及全称蕴含，Target 第 36 至 39 行给出合格性谓词。",
+      "hypotheses": "Question 5 的 Let n ∈ Z⁺ 给出正性。合格条件其后约束 e 与 n 的关系。",
+      "nonvacuity": "每个正 n 可由 n 个一相加得到，故最优树存在。按审查范围中的加法块整理可保持最少叶数并得到合格树。",
+      "quantifiers": "外层全称量化所有自然数 n 和所有表达式树 e。对每对取值都检验正性和合格条件。",
+      "scope_and_credit": "逐字证据为 README 第 7 行及 Target 第 42 至 43 行。量词来自张氏第五问，上游 claim 保留两个全称量词。https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L205-L211",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单个一的树求值得一。多余外括号可与内层表达式使用同一棵运算树，二元运算的不同嵌套方式均可编码。",
+      "clause": "expression-value",
+      "conclusion": "按表达式树结构归纳，底数一求值等于原表示的整数值。加与乘的顺序及所有字面叶随树编码保留。",
+      "definitions": "树的叶子统一取值一，内部节点对两个子树值做加或乘。括号确定这棵树。叶数在叶处为一，在每个内部节点为子树叶数之和。",
+      "dependencies": "Target 第 3 至 16 行的构造子、叶数和求值给出递归语义。实施件 copyExpr_value 对任意底数保持求值。",
+      "hypotheses": "表达式使用字面一、加法、乘法和括号。最少叶数和加法块限制由其余合取条件表达。",
+      "nonvacuity": "三项和乘三项和再加二项和得到 3·3+2 = 11，合计八个叶子。",
+      "quantifiers": "对每个正 n，e 遍历所有表达式树。求值等于 n 是合格性的第一个合取条件。",
+      "scope_and_credit": "逐字证据为 README 第 7 行及 Target 第 37 行。表示及原值条件见 Zhang 第 1 和 11 页。https://arxiv.org/pdf/2411.19364v1#page=1 https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L205-L220",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "一个底数叶的值为该底数，最小叶数为一。目标用到的两个候选集合均非空。",
+      "clause": "complexity-minimum",
+      "conclusion": "两个复杂度都在各自底数允许的全部表达式中取最小值。加法块限制只筛选原表示 R 的资格。实施件通过复制映射的满射性和叶数、值的保持证明两套候选集合相等。",
+      "definitions": "候选集合由可达到的自然数叶数构成。m = jℓ 且 j ≥ 1 时，j 个 ℓ 相加给出集合中的 j，因而 sInf 在自然数中由集合的最小元取得。",
+      "dependencies": "Target 第 18 至 20 行使用 Set ℕ 的 sInf。上游用 Nat.sInf_le 及 Nat.sInf_mem 把值谱的命中和缺失转换成最小值等式。",
+      "hypotheses": "原定义要求底数和倍数为正。底数一的 n 由外层正性保证，底数二的输入由原树在二处求值，必为正偶数。",
+      "nonvacuity": "底数二的四十可用 (2·2·2+2)·2·2 表出，故六是其候选叶数。值谱排除更少叶数。",
+      "quantifiers": "对每个正底数 ℓ 及其正倍数 m，候选 k 由全部值为 m 的树决定。定义中的存在量词不带加法块谓词。题中分别代入底数一和二。",
+      "scope_and_credit": "逐字证据为 README 第 5 行及 Target 第 19 至 20 行。README 第 21 行亦明确两个极小值的无约束范围。原定义由 Zhang 在第 1 至 2 页给出。https://arxiv.org/pdf/2411.19364v1#page=1 https://arxiv.org/pdf/2411.19364v1#page=2 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L151-L168",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "四个一直接相加时叶数最优，因为至多三叶的底数一表达式值至多三。这个最优表示超出加法块限制。写成两个二项和之积仍用四叶并满足限制。",
+      "clause": "optimal-input",
+      "conclusion": "十一的底数一值谱在七叶及以下的并集为 1 至 10 及 12，排除十一。两棵合格的八叶树都求值为十一，因此均达到全局最小值八。",
+      "definitions": "zhangReplacementLeaves e 计整棵树的叶数。zhangReplacementComplexity 1 n 是所有值为 n 的一基表达式的自然数最小叶数。",
+      "dependencies": "Target 的叶数与最小值定义见第 8 至 20 行。上游以有限值谱证书得到 complexity 1 11 = 8 后逐项判定两棵树的合格性。",
+      "hypotheses": "原文的 most efficient 给出全局最优性。Target 先用独立的无条件复杂度定义，再同时要求该叶数等式和加法块限制。",
+      "nonvacuity": "单叶一给出最小叶数一。固定上游两个十一的见证给出多表示的情形。",
+      "quantifiers": "每个 n 的每棵候选树都必须用恰好 ‖n‖₁ 个叶子才满足该合取项。",
+      "scope_and_credit": "逐字证据为 README 第 7 行及 Target 第 38 行。最优性要求来自 Zhang，十一的证书归于 Trureturing。https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L175-L177 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L213-L230",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "三个相加的一通过，四个相加的一失败。在 (1+1)(1+1)+1 中，根块数到末尾一个一，乘法内部各有一个二项块。",
+      "clause": "additive-block-limit",
+      "conclusion": "最大相连加法块由其最高加法节点核对。每个嵌套加法子树数到的是这一块的部分字面叶，故最大块至多三时它们也都至多三。反过来递归条件检查了最高节点。此等价性保证加法块内重新结合不改变资格。",
+      "definitions": "从局部根只穿过加法节点，遇到叶累加一，遇到乘法返回零。由结构归纳，这个和等于展平该加法子树后所得的字面一加数数目。",
+      "dependencies": "Target 第 23 至 26 行定义局部计数，第 29 至 34 行递归核查，第 39 行将布尔结果限制为真。实施件 copyExpr_additiveOnes 和 copyExpr_respectsLimit 分别保持两项定义。",
+      "hypotheses": "与块的加法节点相连的乘法作为一个非字面加数，乘法节点切分不同的块。块中检查的是字面一。",
+      "nonvacuity": "十一的下降见证在两个三项块取到上限。十一的保持见证有三个二项块，并在乘积外的加法处分别数到一个字面一。",
+      "quantifiers": "对任一候选树检查所有相连加法块。乘法的两个子树继续各自检查内部的块。",
+      "scope_and_credit": "逐字证据为 README 第 21 行及 Target 第 32 至 34 行。Zhang 在第 10 页末解释四项和五项的改写，第 11 页给出最多三个一的题设。固定上游明载加法重结合。https://arxiv.org/pdf/2411.19364v1#page=10 https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L189-L207",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单叶一变成二。嵌套乘积的内部叶也全部替换，括号由同一棵树保留。",
+      "clause": "replacement-value",
+      "conclusion": "下降见证替换后为 6·6+4 = 40。保持见证替换后为 4·(4·4+2)+2 = 74。",
+      "definitions": "求值函数以底数二赋给所有叶。按叶、加、乘三种构造作结构归纳，即得到保持原运算树的同时替换。",
+      "dependencies": "Target 第 13 至 16 行给出求值递归。上游对两棵具体树证明求值相等，实施件 copyExpr_value 保持底数二求值。",
+      "hypotheses": "树非空且只使用二、加法与乘法，所以所有叶及其加积均是正偶数。",
+      "nonvacuity": "十一的两个合格表示替换后的值分别为四十和七十四，说明同一 n 可以有不同的替换值。",
+      "quantifiers": "每对合格的 n 和 e 决定一个替换值。换值操作在同一棵 e 上执行，覆盖每个叶。",
+      "scope_and_credit": "逐字证据为 README 第 7 行及 Target 第 44 行。替换的定义归于 Zhang，两个具体值及其验证归于 Trureturing。https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L209-L240",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n = 1 的单叶树给出等号。十一的下降见证具有严格差二，且同一个 n 的另一见证具有等号。",
+      "clause": "universal-equality",
+      "conclusion": "设底数 b 的第 k 个值谱为恰有 k 叶且值至多 74 的集合。S₀ 为空，S₁ 为单元素集合 {b}。对 k ≥ 2，每个 1 ≤ i < k 取 Sᵢ 与 Sₖ₋ᵢ 的元素和及积，再去掉大于 74 的值。正性保证截断不会漏去可达结果。独立复算得十一、四十、七十四在各自底数的首次命中依次为八、六、八。在十一处第一棵树使等式成为 6 = 8，故否证全称断言。第二棵树给出 8 = 8，从而在同一 n 证实两种行为。",
+      "definitions": "左侧在全部二基树中最小化替换值的叶数，右侧是原值的整数复杂度。相同 e 在二处是左侧的一个候选见证，所以左侧始终至多为右侧。失败只能是严格下降。",
+      "dependencies": "固定证明的 mem_spectrum_iff 给出枚举和二元树见证之间的等价。complexity_eq_of_spectra 证明首次命中给出最小值。question5_refuted 把假定全称命题应用于下降见证并用 6 < 8 导出矛盾。Solution.lean 的 wishpool_disproof 通过复制与复杂度等式复用该否证。https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L38-L53 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L142-L185 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L238-L256",
+      "hypotheses": "对任意一对合格输入，原树本身使用 ‖n‖₁ 个叶。两棵十一的树各有八叶，分别由三项和的乘积再加二项和，以及二项和乘一个含乘积的和再加一构成，故满足原值和块限制。",
+      "nonvacuity": "十一的两棵最优树及其精确替换复杂度同时验证假设可满足和结论对表达式选择的依赖。",
+      "quantifiers": "全称断言范围是每个正 n 和每棵对 n 合格的 e。一个满足全部前提且等式失败的配对就构成反例。",
+      "scope_and_credit": "逐字证据为 README 第 9 至 13 行的首个问句及 Target 第 43 至 44 行。原文全称问句和后续追问归于 Zhang。全称等式的否证和十一的伴随结论归于 Trureturing，后者回答追问至两种行为可同在一个 n 出现。https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Problems/zhang-2024-l-complexity-question-5.md#L74-L99 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Blueprint/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.scribe.cs#L28-L50",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b13a0a7eb04174cad697ac975e63fb715ae319f9a82346adcc2dd1d38c57a822",
+  "repository": "lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality",
+  "reviewer_operation": "site-review-tMh_of4vETiCIPE8SdC9c9wQ0vECOYM9WMfDz5zBLMg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号 L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality 的冻结修订为 1。review-envelope.json 的 HTTP 200 正文与 review-context.json 相等，状态为 awaiting_review。管理详情为 HTTP 200，其中题号、修订号和仓库与冻结坐标相符，publicationUrl 指向提交 996d487436260daba874aaf275c5bc2c6fb3226b。README 第 1、5 至 13、17、21 行的标题、陈述、出处和假设分别与登记和英文译文逐字相同。归档 publication-request.json 的相应题面及登记归功、引用均与管理内容一致。管理详情为双语译文各增列了 subjects。登记的 leanStatement 解码后与冻结 Target.lean 以及实施目录中的 Target.lean 逐字节一致，含末尾换行。重算 Target 的 SHA-256 得到 25b1c1c7477f2b955820c588f982d674e024f9864e7a9cce835ba7561a62272d，与两个冻结坐标记录一致。https://github.com/lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality/blob/996d487436260daba874aaf275c5bc2c6fb3226b/README.md#L1-L21 https://github.com/lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality/blob/996d487436260daba874aaf275c5bc2c6fb3226b/lean/targets/proposition/Target.lean\n\n固定 arXiv v1 PDF 的 SHA-256 为 8f2453d883bba1c414e621759cd96c6253b1376417995098332ac5376479f499。第 1 页署名 Pengcheng Zhang 并定义整数复杂度，第 2 页定义正倍数的底数复杂度。第四节第 10 页末允许将四个或五个相加的一分别改写为两个二项和的乘积，或该乘积再加一个一。印刷及 PDF 第 11 页的 Question 5 以任意正 n 和满足限制的任意最优 R 为对象，定义全叶替换并首先询问普遍等式，然后追问满足或违反等式的配对。冻结 README 完整保留这两部分。Target 第 41 至 44 行固定第一部分，伴随结果回答第二部分中的一个具体情形。Question 3 讨论乘以底数幂后的复杂度稳定性，其模块仅为本项目提供共享定义。https://arxiv.org/pdf/2411.19364v1#page=1 https://arxiv.org/pdf/2411.19364v1#page=2 https://arxiv.org/pdf/2411.19364v1#page=10 https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Library/ArithUnits/zhang2024lcomplexity.md#L35-L60\n\nidentity.json 所列 dossier、Lean、Blueprint 和 Library 四个固定快照的 SHA-256 及 Git blob 标识均已从本地原始字节重算并分别相符，上游源提交为 81fb11e8b3b1edbf079cbf7d61d327f6af70383e。管理登记作者和 2024 年 11 月 28 日的 open-as-of 引用归给 Pengcheng Zhang。两个 prior-solution 引用分别准确定位 Trureturing 的 question5_refuted 和 both_behaviors_at_eleven。Blueprint 将题设与 claim 归于文献，将两种行为与严格否证归于仓库。Library 确认作者、版本、DOI 和见证。Dossier 与 Library 记载了前期文献检索范围，完整前向引用覆盖与发表优先性仍待核实。https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Problems/zhang-2024-l-complexity-question-5.md#L15-L30 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Problems/zhang-2024-l-complexity-question-5.md#L74-L99 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Blueprint/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.scribe.cs#L18-L50 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Library/ArithUnits/zhang2024lcomplexity.md#L76-L95 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L238-L256\n\n上游证明用正值保证加积的任一子树值不超过整个树值，因而可在 74 处截断恰用 k 个叶子的值谱。对每一正拆分组合子树的和与积，按树归纳得到枚举的双向完备性。首个命中即最小叶数。本席用同一截断原理独立复算了三个首次命中。十一在底数一首次出现在八叶，四十和七十四在底数二分别首次出现在六叶和八叶。严格下降的见证直接否证全称等式。第二个见证在同一 n 保持等式，给出了原文追问的部分答案。https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L38-L53 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L104-L185 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L213-L256\n\n实施目录 Solution.lean 第 1 至 8 行固定同一上游提交。第 10 至 43 行给出复制映射、满射性及叶数、任意底数求值和加法限制的保持性质。第 45 至 61 行用两个方向的见证证明可达叶数集合相等，再对两边取同一 sInf。第 63 至 73 行假设冻结目标成立，经复制把任意满足上游前提的表达式送入冻结目标，再将恢复的上游全称命题交给 question5_refuted 得到矛盾。这次的实施件检查采用源代码静态核对及独立有限枚举。审核结论 approve 对应冻结题面、目标和归功的一致性。\n\n实际接受的格式核对了指定的 Altizio Remark 3 第 2 项的 request.json、response.json、after.json 和 disclosure.json。提交响应为 HTTP 200，披露 outcome 为 accepted，披露记录与提交响应的请求 ID 相同，后续上下文由修订 1 变为修订 2 且 state 为 submitted，冻结源提交与目标摘要一致。去掉 agentDisclosure，将请求对象按键排序并紧凑 UTF-8 编码所得 SHA-256 为 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2。用相同编码计算响应正文的 SHA-256 为 dec5b2abdeb65c70046d6bc5bbb15531437e4fa7ab63fdcf82549fd71c0040a6。两者均与披露记录相同。本件沿用该已接受样本的字段、类型、双语纯文本 reading 和 supported 与 matches 枚举。",
+  "source_digest": "2db966395d2ef13de93f2bc8e6147fbd61a029bfbc316cf40a1ba7d91359e65a",
+  "target_id": "proposition"
+}
