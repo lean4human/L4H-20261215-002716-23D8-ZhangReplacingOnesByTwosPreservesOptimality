@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n$ be any positive integer",
+      "id": "positive-input",
+      "lean_fragment": "∀ (n : ℕ) (e : ZhangReplacementExpr),\n    0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $R$ be any representation of $n$ by ones",
+      "id": "expression-value",
+      "lean_fragment": "zhangReplacementValue 1 e = n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $\\ell$ and a positive multiple $m$ of $\\ell$, let $\\lVert m\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $m$ using only addition, multiplication and parentheses.",
+      "id": "complexity-minimum",
+      "lean_fragment": "sInf {k | ∃ e : ZhangReplacementExpr,\n    zhangReplacementLeaves e = k ∧ zhangReplacementValue base e = n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "uses exactly $\\lVert n\\rVert_1$ ones",
+      "id": "optimal-input",
+      "lean_fragment": "zhangReplacementLeaves e = zhangReplacementComplexity 1 n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each additive block of $R$, flatten nested additions up to the next multiplication and count the summands that are literal ones. Each block has at most three such summands.",
+      "id": "additive-block-limit",
+      "lean_fragment": "decide (zhangReplacementAdditiveOnes left + zhangReplacementAdditiveOnes right ≤ 3) &&\n      zhangReplacementRespectsLimit left && zhangReplacementRespectsLimit right\n  | .mul left right => zhangReplacementRespectsLimit left && zhangReplacementRespectsLimit right",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n,R)$ be the positive even integer obtained by replacing every one in $R$ by a two, with the operations and parentheses kept in place.",
+      "id": "replacement-value",
+      "lean_fragment": "zhangReplacementValue 2 e",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the equality\n$$\n\\lVert a(n,R)\\rVert_2=\\lVert n\\rVert_1\n$$\nhold for every such pair $(n,R)$?",
+      "id": "universal-equality",
+      "lean_fragment": "0 < n → zhangReplacementAdmissible n e →\n    zhangReplacementComplexity 2 (zhangReplacementValue 2 e) = zhangReplacementComplexity 1 n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-996d487436260daba874aaf275c5bc2c6fb3226b",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the universal equality in Question Five. Two optimal expressions for eleven each use eight ones. After replacement their values are forty and seventy-four, which require six and eight twos respectively. The first example refutes the equality, and together the examples show that the outcome can depend on the expression.",
+      "credit": "Pengcheng Zhang posed Question Five in his 2024 paper. The Trureturing contributors supplied the formal refutation and the two examples of opposite behavior at eleven.",
+      "motivation": "Zhang asks how ordinary integer complexity relates to two-complexity when every one in an optimal expression is replaced by two. The condition on additive blocks permits at most three literal ones in each block.",
+      "statement": "For a positive integer $\\ell$ and a positive multiple $m$ of $\\ell$, let $\\lVert m\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $m$ using only addition, multiplication and parentheses.\n\nLet $n$ be any positive integer and let $R$ be any representation of $n$ by ones that uses exactly $\\lVert n\\rVert_1$ ones and satisfies the additive block restriction below. Let $a(n,R)$ be the positive even integer obtained by replacing every one in $R$ by a two, with the operations and parentheses kept in place.\n\nDoes the equality\n$$\n\\lVert a(n,R)\\rVert_2=\\lVert n\\rVert_1\n$$\nhold for every such pair $(n,R)$? If the equality fails in general, what can be said about the pairs $(n,R)$ for which it holds or fails?",
+      "title": "Zhang’s Question Five on replacing ones by twos in optimal expressions"
+    },
+    "zh": {
+      "contribution": "Lean 目标表达第五问中的全称等式。十一的两个最优表达式都使用八个一。替换后分别得到四十和七十四，最少分别需要六个二和八个二。第一个实例否证了全称等式，两个实例合在一起表明结果可随表达式的选择而改变。",
+      "credit": "Pengcheng Zhang 在二零二四年的论文中提出第五问。Trureturing 贡献者给出了形式化否证及十一的两个结果相反的实例。",
+      "motivation": "Pengcheng Zhang 研究整数复杂度与二复杂度之间的联系，询问把一个最优表达式的所有一换成二后，最优性是否保留。题设要求每个加法块中至多有三个字面上的一。",
+      "statement": "设 $\\ell$ 是正整数，$m$ 是 $\\ell$ 的正倍数。记 $\\lVert m\\rVert_\\ell$ 为仅用 $\\ell$、加法、乘法和括号表示 $m$ 时，所需 $\\ell$ 的最少个数。\n\n任取正整数 $n$，再任取一个用一表示 $n$ 的表达式 $R$，其中恰有 $\\lVert n\\rVert_1$ 个一，并满足下述加法块限制。保留运算和括号，把 $R$ 中的每个一都换成二，所得正偶数记为 $a(n,R)$。\n\n对每一对这样的 $(n,R)$，等式\n$$\n\\lVert a(n,R)\\rVert_2=\\lVert n\\rVert_1\n$$\n都成立吗？如果并非总成立，关于满足或违反这个等式的数与表示的配对 $(n,R)$，能得出哪些结论？",
+      "title": "张氏第五问：最优表示中的一换成二后仍然最优吗"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality",
+  "review_scope": {
+    "boundary_cases": "n 等于一时单叶树合格，替换后为二，两边都是一。恰有三个字面一的块合格。四个字面一的加法块超出限制，尽管它可以用同样叶数改写为两个二项和的乘积。",
+    "correspondence": {
+      "conclusion": "保持同一棵树并把叶值统一换成二。所得值为正偶数，比较它在底数二下的最少叶数与 n 在底数一下的最少叶数。全称等式可由一个合格的反例否证。",
+      "correspondence": "Target 第 3 至 39 行给出树、叶数、求值、自然数最小值和合格条件。第 41 至 44 行用两个全称量词和两项前提断言所问等式。固定 Trureturing 的 claim 使用同样的量词及对应定义。实施件逐构造子复制表达式，给出两个最小值相等所需的叶数集合对应。https://github.com/lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality/blob/996d487436260daba874aaf275c5bc2c6fb3226b/lean/targets/proposition/Target.lean#L3-L44 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L189-L211",
+      "definitions": "原文第 1 至 2 页用加法、乘法和括号定义整数复杂度及正倍数的底数复杂度。第 10 页最后一段解释如何在原底数下整理相连的加法。冻结 README 将这项限制写为每个加法块至多三个字面的一，并明确两个最小值各自在全部表达式上取。https://arxiv.org/pdf/2411.19364v1#page=1 https://arxiv.org/pdf/2411.19364v1#page=2 https://arxiv.org/pdf/2411.19364v1#page=10 https://github.com/lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality/blob/996d487436260daba874aaf275c5bc2c6fb3226b/README.md#L19-L21",
+      "hypotheses": "任取正自然数 n 和一棵由字面叶、二元加法和二元乘法组成的表达式树。树在底数一处的值为 n，叶数等于 n 的无条件整数复杂度，且每个相连加法块至多有三个字面的一。",
+      "reviewer": "site-review-tMh_of4vETiCIPE8SdC9c9wQ0vECOYM9WMfDz5zBLMg",
+      "scope": "冻结 README 保留原文两问。冻结命题形式化第一个可判定的全称断言。Trureturing 的 question5_refuted 回答该断言，both_behaviors_at_eleven 对后续追问给出同一个整数上的一对见证。现有材料给出该部分答案，全部配对的分类仍是更广的研究问题。https://arxiv.org/pdf/2411.19364v1#page=11 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Problems/zhang-2024-l-complexity-question-5.md#L74-L99 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L238-L256",
+      "source_statement": "Pengcheng Zhang 在《The 2-Complexity of Even Positive Integers》第四节 Further Questions 的 Question 5 中询问，任取正整数及一个满足加法块限制的最优表示，把其中所有一换成二后是否仍然最优。原文在印刷页与 PDF 页第 11 页，并紧接着询问等式成立或失败的数与表示的配对。https://arxiv.org/pdf/2411.19364v1#page=11"
+    },
+    "dependencies": "冻结 Target 导入 Mathlib，使用自然数集合的 sInf。上游复用 Expr、Expr.leaves 及 Question 3 模块的自然数求值与复杂度。反例与见证的精确最小值由有限集合枚举和自然数最小值引理给出。https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L16-L53 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/D5/S3/Arith/Congruence/IntegerComplexity/ZhangQuestion5.lean#L142-L185 https://github.com/the-omega-institute/trureturing/blob/81fb11e8b3b1edbf079cbf7d61d327f6af70383e/Library/ArithUnits/zhang2024lcomplexity.md#L41-L50",
+    "domains": "n 取全部正整数。对每个 n，e 取全部表达式树并由合格条件筛选。底数复杂度的原定义适用于正底数和它的正倍数。本题只用底数一与二，输入分别是 n 与同一棵树的底数二求值。",
+    "nonvacuity": "每个正 n 都有一串相加的一，故可取最少叶数的表示。最优表示中任一块若含至少六个字面一，可用五叶的二乘三代替其中六项而减少叶数。每个含四或五个字面一的块可把其中四项改成两个二项和之积，保持总叶数并让剩余字面一至多一个。新建的两个块各有两个字面一。这给出每个正 n 的合格表示。十一有两种合格最优表示。",
+    "preparer": "site-publication-996d487436260daba874aaf275c5bc2c6fb3226b",
+    "reviewer": "site-review-tMh_of4vETiCIPE8SdC9c9wQ0vECOYM9WMfDz5zBLMg",
+    "source_sha256": "2db966395d2ef13de93f2bc8e6147fbd61a029bfbc316cf40a1ba7d91359e65a",
+    "target_digest": "25b1c1c7477f2b955820c588f982d674e024f9864e7a9cce835ba7561a62272d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pengcheng Zhang"
+    ],
+    "locator": "Section Four, Further Questions, Question Five, printed and PDF page eleven.",
+    "path": "README.md",
+    "prior_credit": "Pengcheng Zhang posed Question Five in 2024. The fixed Trureturing development refutes the universal equality and gives two optimal representations of eleven with opposite outcomes.",
+    "revision": "996d487436260daba874aaf275c5bc2c6fb3226b",
+    "sha256": "2db966395d2ef13de93f2bc8e6147fbd61a029bfbc316cf40a1ba7d91359e65a"
+  },
+  "source_digest": "2db966395d2ef13de93f2bc8e6147fbd61a029bfbc316cf40a1ba7d91359e65a",
+  "sources": {
+    "README.md": {
+      "sha256": "2db966395d2ef13de93f2bc8e6147fbd61a029bfbc316cf40a1ba7d91359e65a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ninductive ZhangReplacementExpr where\n  | x : ZhangReplacementExpr\n  | add : ZhangReplacementExpr → ZhangReplacementExpr → ZhangReplacementExpr\n  | mul : ZhangReplacementExpr → ZhangReplacementExpr → ZhangReplacementExpr\n\ndef zhangReplacementLeaves : ZhangReplacementExpr → ℕ\n  | .x => 1\n  | .add left right => zhangReplacementLeaves left + zhangReplacementLeaves right\n  | .mul left right => zhangReplacementLeaves left + zhangReplacementLeaves right\n\ndef zhangReplacementValue (base : ℕ) : ZhangReplacementExpr → ℕ\n  | .x => base\n  | .add left right => zhangReplacementValue base left + zhangReplacementValue base right\n  | .mul left right => zhangReplacementValue base left * zhangReplacementValue base right\n\nnoncomputable def zhangReplacementComplexity (base n : ℕ) : ℕ :=\n  sInf {k | ∃ e : ZhangReplacementExpr,\n    zhangReplacementLeaves e = k ∧ zhangReplacementValue base e = n}\n\n/-- Count literal leaves reached from the root through additions. -/\ndef zhangReplacementAdditiveOnes : ZhangReplacementExpr → ℕ\n  | .x => 1\n  | .add left right => zhangReplacementAdditiveOnes left + zhangReplacementAdditiveOnes right\n  | .mul _ _ => 0\n\n/-- Check the limit on literal ones in every additive block. -/\ndef zhangReplacementRespectsLimit : ZhangReplacementExpr → Bool\n  | .x => true\n  | .add left right =>\n    decide (zhangReplacementAdditiveOnes left + zhangReplacementAdditiveOnes right ≤ 3) &&\n      zhangReplacementRespectsLimit left && zhangReplacementRespectsLimit right\n  | .mul left right => zhangReplacementRespectsLimit left && zhangReplacementRespectsLimit right\n\ndef zhangReplacementAdmissible (n : ℕ) (e : ZhangReplacementExpr) : Prop :=\n  zhangReplacementValue 1 e = n ∧\n    zhangReplacementLeaves e = zhangReplacementComplexity 1 n ∧\n    zhangReplacementRespectsLimit e = true\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (e : ZhangReplacementExpr),\n    0 < n → zhangReplacementAdmissible n e →\n    zhangReplacementComplexity 2 (zhangReplacementValue 2 e) = zhangReplacementComplexity 1 n\n",
+    "state": "preparing",
+    "target_digest": "25b1c1c7477f2b955820c588f982d674e024f9864e7a9cce835ba7561a62272d"
+  },
+  "target_id": "proposition"
+}
