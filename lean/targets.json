@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-002716-23D8-ZhangReplacingOnesByTwosPreservesOptimality",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "25b1c1c7477f2b955820c588f982d674e024f9864e7a9cce835ba7561a62272d",
+      "source": {
+        "revision": "996d487436260daba874aaf275c5bc2c6fb3226b",
+        "path": "README.md",
+        "sha256": "2db966395d2ef13de93f2bc8e6147fbd61a029bfbc316cf40a1ba7d91359e65a",
+        "authors": [
+          "Pengcheng Zhang"
+        ],
+        "locator": "Section Four, Further Questions, Question Five, printed and PDF page eleven.",
+        "prior_credit": "Pengcheng Zhang posed Question Five in 2024. The fixed Trureturing development refutes the universal equality and gives two optimal representations of eleven with opposite outcomes."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $\\ell$ and a positive multiple $m$ of $\\ell$, let $\\lVert m\\rVert_\\ell$ be the least number of copies of $\\ell$ needed to express $m$ using only addition, multiplication and parentheses.\n\nLet $n$ be any positive integer and let $R$ be any representation of $n$ by ones that uses exactly $\\lVert n\\rVert_1$ ones and satisfies the additive block restriction below. Let $a(n,R)$ be the positive even integer obtained by replacing every one in $R$ by a two, with the operations and parentheses kept in place.\n\nDoes the equality\n$$\n\\lVert a(n,R)\\rVert_2=\\lVert n\\rVert_1\n$$\nhold for every such pair $(n,R)$? If the equality fails in general, what can be said about the pairs $(n,R)$ for which it holds or fails?",
+          "title": "Zhang’s Question Five on replacing ones by twos in optimal expressions",
+          "value": "The question compares two measures of integer complexity under simultaneous leaf replacement. It asks whether every eligible optimal expression stays optimal and, if optimality can fail, what can be said about the pairs that preserve or lose it."
+        },
+        "zh": {
+          "statement": "设 $\\ell$ 是正整数，$m$ 是 $\\ell$ 的正倍数。记 $\\lVert m\\rVert_\\ell$ 为仅用 $\\ell$、加法、乘法和括号表示 $m$ 时，所需 $\\ell$ 的最少个数。\n\n任取正整数 $n$，再任取一个用一表示 $n$ 的表达式 $R$，其中恰有 $\\lVert n\\rVert_1$ 个一，并满足下述加法块限制。保留运算和括号，把 $R$ 中的每个一都换成二，所得正偶数记为 $a(n,R)$。\n\n对每一对这样的 $(n,R)$，等式\n$$\n\\lVert a(n,R)\\rVert_2=\\lVert n\\rVert_1\n$$\n都成立吗？如果并非总成立，关于满足或违反这个等式的数与表示的配对 $(n,R)$，能得出哪些结论？",
+          "title": "张氏第五问：最优表示中的一换成二后仍然最优吗",
+          "value": "本题通过同时替换表达式中的所有叶子，联系整数复杂度和二复杂度。它询问每个合格的最优表示在替换后是否仍然最优，并请读者研究保持或失去最优性的数与表示的配对。"
+        }
+      }
+    }
+  }
 }
